@@ -1,7 +1,9 @@
 # Release Guide
 
 This repository publishes SDK packages that sit on top of the core
-`@notpunks/snft-protocol` package.
+`@notpunks/snft-protocol` package. The protocol source workspace can remain
+private; the package and public protocol documentation are the integration
+boundary for SDK users.
 
 ## Packages
 
@@ -10,7 +12,8 @@ This repository publishes SDK packages that sit on top of the core
 
 ## Prerequisites
 
-The core protocol package must be published first:
+The core protocol package must be published first from the private protocol
+workspace:
 
 ```bash
 npm view @notpunks/snft-protocol version
