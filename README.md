@@ -1,5 +1,7 @@
 # sNFT SDK
 
+![sNFT SDK](docs/assets/snft-sdk-card.svg)
+
 Public agent and marketplace SDKs for sNFT Protocol, the Skill NFT standard for
 AI agents.
 
