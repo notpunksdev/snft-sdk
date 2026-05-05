@@ -1,7 +1,7 @@
 {
   "name": "Skill NFT: deploy-bot",
   "description": "Portable AI skill cartridge license for deployment automation.",
-  "image": "https://skills.notpunks.com/assets/deploy-bot.png",
+  "image": "https://skilzzz.com/assets/deploy-bot.png",
   "attributes": [
     { "trait_type": "Protocol", "value": "sNFT" },
     { "trait_type": "Skill", "value": "deploy-bot" },
@@ -24,12 +24,12 @@
       "size": 1842231,
       "uris": [
         "ipfs://bafybeihypotheticaldeploybotcartridge",
-        "https://skills.notpunks.com/api/skills/deploy-bot/cartridge"
+        "https://skilzzz.com/api/skills/deploy-bot/cartridge"
       ]
     },
     "unlock": {
       "ownership": "skill_nft",
-      "endpoint": "https://skills.notpunks.com/api/skills/deploy-bot/unlock"
+      "endpoint": "https://skilzzz.com/api/skills/deploy-bot/unlock"
     },
     "chains": [
       {

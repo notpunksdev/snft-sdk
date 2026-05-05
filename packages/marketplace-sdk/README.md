@@ -33,7 +33,7 @@ const publish = checkMarketplacePublish({
   registry,
   policy: {
     require_registry: true,
-    trusted_registries: ['https://skills.notpunks.com'],
+    trusted_registries: ['https://skilzzz.com'],
     minimum_trust_level: 'verified',
   },
 });

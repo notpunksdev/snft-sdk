@@ -105,7 +105,7 @@ const prepared = prepareAgentInstall({
     supported_chains: ['ton', 'evm', 'solana'],
     allowed_permissions: ['agent_skill', 'network'],
     require_registry: true,
-    trusted_registries: ['https://skills.notpunks.com'],
+    trusted_registries: ['https://skilzzz.com'],
     minimum_trust_level: 'verified',
   },
 });
@@ -147,7 +147,7 @@ const prepared = prepareAgentInstall({
     allowed_permissions: ['agent_skill', 'network'],
     allow_unknown_permissions: false,
     require_registry: true,
-    trusted_registries: ['https://skills.notpunks.com'],
+    trusted_registries: ['https://skilzzz.com'],
     minimum_trust_level: 'verified',
   },
 });
@@ -309,7 +309,7 @@ const publish = checkMarketplacePublish({
   registry,
   policy: {
     require_registry: true,
-    trusted_registries: ['https://skills.notpunks.com'],
+    trusted_registries: ['https://skilzzz.com'],
     minimum_trust_level: 'verified',
   },
 });
@@ -391,7 +391,7 @@ const checked = checkMarketplacePublish({
   registry,
   policy: {
     require_registry: true,
-    trusted_registries: ['https://skills.notpunks.com'],
+    trusted_registries: ['https://skilzzz.com'],
     minimum_trust_level: 'verified',
     allow_blocked_scan: false,
   },
@@ -551,7 +551,7 @@ The SDK packages depend on the core protocol package.
 - Protocol site: <https://snft.notpunks.com>
 - Protocol docs: <https://snft.notpunks.com/docs>
 - Reference agent: <https://agent.notpunks.com>
-- Skill marketplace: <https://skills.notpunks.com>
+- Skill marketplace: <https://skilzzz.com>
 
 ## License
 

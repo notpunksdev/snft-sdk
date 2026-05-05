@@ -26,7 +26,7 @@ async function loadMetadata() {
 
 function registry(scanVerdict = 'pass') {
   return {
-    registry: 'https://skills.notpunks.com',
+    registry: 'https://skilzzz.com',
     skill_id: 'deploy-bot',
     trust_level: 'verified',
     verified: true,
@@ -45,7 +45,7 @@ const metadata = await loadMetadata();
     policy: {
       allowed_permissions: ['agent_skill', 'network'],
       require_registry: true,
-      trusted_registries: ['https://skills.notpunks.com'],
+      trusted_registries: ['https://skilzzz.com'],
       minimum_trust_level: 'verified',
     },
   });
@@ -64,7 +64,7 @@ const metadata = await loadMetadata();
     registry: registry(),
     policy: {
       require_registry: true,
-      trusted_registries: ['https://skills.notpunks.com'],
+      trusted_registries: ['https://skilzzz.com'],
       minimum_trust_level: 'verified',
     },
   });
@@ -115,7 +115,7 @@ const metadata = await loadMetadata();
     registry: registry(),
     policy: {
       require_registry: true,
-      trusted_registries: ['https://skills.notpunks.com'],
+      trusted_registries: ['https://skilzzz.com'],
       minimum_trust_level: 'verified',
     },
   });
