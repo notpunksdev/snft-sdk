@@ -1,19 +1,19 @@
 # Release Guide
 
-This repository publishes SDK packages that sit on top of the core
-`@notpunks/snft-protocol` package. The protocol source workspace can remain
-private; the package and public protocol documentation are the integration
-boundary for SDK users.
+This repository publishes the public TypeScript SDK packages for sNFT Protocol,
+including the core `@notpunks/snft-protocol` package used by the agent and
+marketplace wrappers. Private backend/runtime services are not part of this
+release boundary.
 
 ## Packages
 
+- `@notpunks/snft-protocol`
 - `@notpunks/snft-agent-sdk`
 - `@notpunks/snft-marketplace-sdk`
 
 ## Prerequisites
 
-The core protocol package must be published first from the private protocol
-workspace:
+The core protocol package must be published first:
 
 ```bash
 npm view @notpunks/snft-protocol version
@@ -33,6 +33,7 @@ npm run pack:dry-run
 ## Publish
 
 ```bash
+npm publish --workspace @notpunks/snft-protocol --access public
 npm publish --workspace @notpunks/snft-agent-sdk --access public
 npm publish --workspace @notpunks/snft-marketplace-sdk --access public
 ```

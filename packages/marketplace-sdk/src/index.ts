@@ -34,7 +34,7 @@ export type MarketplacePolicy = {
 
 export type MarketplacePublishCheck = {
   ok: boolean;
-  listing: SnftMarketplaceListing;
+  listing?: SnftMarketplaceListing;
   registry_trust: SnftRegistryTrustResult;
   issues: SnftValidationIssue[];
 };
@@ -53,22 +53,27 @@ export function createSkillListing(input: MarketplaceListingInput): SnftMarketpl
 }
 
 export function checkMarketplacePublish(input: MarketplaceListingInput & { policy?: MarketplacePolicy }): MarketplacePublishCheck {
-  const listing = createSkillListing(input);
   const descriptor = input.metadata.snft;
-  const registryTrust = descriptor
-    ? evaluateRegistryTrust({
-      descriptor,
-      attestation: input.registry,
-      trusted_registries: input.policy?.trusted_registries,
-      minimum_trust_level: input.policy?.minimum_trust_level,
-      require_registry: Boolean(input.policy?.require_registry),
-    })
-    : {
+  if (!descriptor) {
+    return {
       ok: false,
-      level: 'unknown' as const,
-      warnings: [{ code: 'metadata_invalid', message: 'Metadata does not contain an sNFT descriptor', path: 'snft' }],
+      registry_trust: {
+        ok: false,
+        level: 'unknown',
+        warnings: [{ code: 'metadata_invalid', message: 'Metadata does not contain an sNFT descriptor', path: 'snft' }],
+      },
+      issues: [{ code: 'metadata_invalid', message: 'Metadata does not contain an sNFT descriptor', path: 'snft' }],
     };
+  }
 
+  const listing = createSkillListing(input);
+  const registryTrust = evaluateRegistryTrust({
+    descriptor,
+    attestation: input.registry,
+    trusted_registries: input.policy?.trusted_registries,
+    minimum_trust_level: input.policy?.minimum_trust_level,
+    require_registry: Boolean(input.policy?.require_registry),
+  });
   const issues = [...registryTrust.warnings];
   if (!input.policy?.allow_blocked_scan && listing.scan_verdict === 'blocked') {
     issues.push({ code: 'scan_blocked', message: 'Security scan blocked this listing', path: 'scan_verdict' });

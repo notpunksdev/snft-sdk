@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://snft.notpunks.com/schema/snft.schema.json",
+  "title": "sNFT Metadata",
+  "type": "object",
+  "required": ["name", "description", "image"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "image": { "type": "string", "minLength": 1 },
+    "attributes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trait_type", "value"],
+        "properties": {
+          "trait_type": { "type": "string" },
+          "value": { "type": ["string", "number", "boolean"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "skill_id": { "type": "string" },
+    "bundle_hash": { "$ref": "#/$defs/sha256" },
+    "snft": {
+      "type": "object",
+      "required": ["protocol", "standard", "version", "type", "skill_id", "content", "chains", "runtime"],
+      "properties": {
+        "protocol": { "const": "snft" },
+        "standard": { "const": "Skill NFT Protocol" },
+        "version": {
+          "type": "string",
+          "pattern": "^1\\.[0-9]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["agent_skill"]
+        },
+        "skill_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "content": {
+          "type": "object",
+          "required": ["mode"],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "encrypted_inline",
+                "encrypted_inline_chunks",
+                "encrypted_external",
+                "external_plain_legacy"
+              ]
+            },
+            "compression": {
+              "type": "string",
+              "enum": ["tar.zst", "tar.gz", "zip", "none"]
+            },
+            "encryption": {
+              "type": "string",
+              "enum": ["aes-256-gcm", "xchacha20-poly1305", "none"]
+            },
+            "encrypted_sha256": { "$ref": "#/$defs/sha256" },
+            "plaintext_sha256": { "$ref": "#/$defs/sha256" },
+            "size": { "type": "integer", "minimum": 0 },
+            "uris": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "minItems": 1
+            },
+            "payload_base64": { "type": "string" },
+            "chunks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["index", "sha256", "payload_base64"],
+                "properties": {
+                  "index": { "type": "integer", "minimum": 0 },
+                  "sha256": { "$ref": "#/$defs/sha256" },
+                  "payload_base64": { "type": "string" }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "unlock": {
+          "type": "object",
+          "properties": {
+            "ownership": { "type": "string", "enum": ["skill_nft", "holder", "public"] },
+            "endpoint": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "chains": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["chain", "standard", "metadata_standard", "proof"],
+            "properties": {
+              "chain": {
+                "type": "string",
+                "enum": ["ton", "evm", "solana", "bitcoin", "other"]
+              },
+              "standard": { "type": "string" },
+              "metadata_standard": { "type": "string" },
+              "proof": {
+                "type": "object",
+                "required": ["method"],
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "enum": ["ton_proof", "eip712", "solana_sign_message", "bitcoin_sign_message", "none", "custom"]
+                  },
+                  "challenge": { "type": "string" },
+                  "chain_id": { "type": ["integer", "string"] },
+                  "contract": { "type": "string" },
+                  "token_id": { "type": ["integer", "string"] },
+                  "mint": { "type": "string" },
+                  "item_address": { "type": "string" },
+                  "collection_address": { "type": "string" },
+                  "domain": { "type": "string" }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true
+          },
+          "minItems": 1
+        },
+        "runtime": {
+          "type": "object",
+          "required": ["entrypoint"],
+          "properties": {
+            "entrypoint": { "type": "string", "minLength": 1 },
+            "compatible_agents": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "permissions": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "platforms": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "additionalProperties": true
+        },
+        "creator": {
+          "type": "object",
+          "properties": {
+            "wallet": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "license": {
+          "type": "object",
+          "properties": {
+            "kind": { "type": "string", "enum": ["free", "paid", "holder", "custom"] },
+            "transferable": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-fA-F0-9]{64}$"
+    }
+  }
+}

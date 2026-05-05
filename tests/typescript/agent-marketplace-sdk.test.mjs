@@ -145,7 +145,19 @@ const metadata = await loadMetadata();
     policy: { require_registry: true },
   });
   assert.equal(blocked.ok, false);
-  assert.ok(blocked.issues.some((issue) => issue.code === 'scan_blocked' || issue.code === 'registry_scan_blocked'));
+  assert.ok(blocked.issues.some((issue) => issue.code === 'scan_blocked'));
+}
+
+{
+  const invalidMetadata = structuredClone(metadata);
+  delete invalidMetadata.snft;
+  const blocked = checkMarketplacePublish({
+    metadata: invalidMetadata,
+    policy: { require_registry: true },
+  });
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.listing, undefined);
+  assert.ok(blocked.issues.some((issue) => issue.code === 'metadata_invalid'));
 }
 
 console.log('Agent and Marketplace SDK tests passed');

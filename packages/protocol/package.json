@@ -1,0 +1,47 @@
+{
+  "name": "@notpunks/snft-protocol",
+  "version": "0.1.0",
+  "description": "Core TypeScript helpers for sNFT Protocol metadata, adapters, unlock requests, and marketplace intents.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "snft",
+    "skill-nft",
+    "ai-agent",
+    "nft",
+    "protocol"
+  ],
+  "homepage": "https://snft.notpunks.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/notpunksdev/snft-sdk.git",
+    "directory": "packages/protocol"
+  },
+  "bugs": {
+    "url": "https://github.com/notpunksdev/snft-sdk/issues"
+  },
+  "license": "MIT",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

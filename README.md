@@ -37,10 +37,11 @@ descriptors, contracts, CLI, MCP server, or low-level protocol primitives:
 
 | Package | Audience | Scope |
 | --- | --- | --- |
+| `@notpunks/snft-protocol` | Protocol implementers | Core metadata, validator, adapter, unlock, registry, and intent helpers. |
 | `@notpunks/snft-agent-sdk` | Agent developers | Install planning, wallet proof flow, install intents, unlock request helpers. |
 | `@notpunks/snft-marketplace-sdk` | Marketplace developers | Listing normalization, publish checks, marketplace action intents. |
 
-Both packages depend on `@notpunks/snft-protocol`.
+The agent and marketplace packages depend on the core protocol package.
 
 ## Install
 
@@ -49,18 +50,12 @@ npm install @notpunks/snft-agent-sdk
 npm install @notpunks/snft-marketplace-sdk
 ```
 
-Before the first public npm release, install from source or link the local core
-protocol package from your private protocol checkout:
+For local source development:
 
 ```bash
-cd ../snft-protocol/packages/typescript
-npm link
-
-cd ../../../snft-sdk
-mkdir -p packages/agent-sdk/node_modules/@notpunks
-mkdir -p packages/marketplace-sdk/node_modules/@notpunks
-ln -s ../../../snft-protocol/packages/typescript packages/agent-sdk/node_modules/@notpunks/snft-protocol
-ln -s ../../../snft-protocol/packages/typescript packages/marketplace-sdk/node_modules/@notpunks/snft-protocol
+npm install
+npm run build
+npm test
 ```
 
 ## Architecture
@@ -408,7 +403,7 @@ Return:
 | Field | Description |
 | --- | --- |
 | `ok` | `true` when listing is publishable under marketplace policy. |
-| `listing` | Normalized listing payload. |
+| `listing` | Normalized listing payload when metadata is valid. |
 | `registry_trust` | Trust evaluation from the core protocol SDK. |
 | `issues` | Registry, metadata, or scan issues. |
 
@@ -545,7 +540,7 @@ the dependency at a local checkout with npm overrides or `npm link`.
 
 ## Release Order
 
-1. Publish `@notpunks/snft-protocol` from the private protocol workspace.
+1. Publish `@notpunks/snft-protocol` from `packages/protocol`.
 2. Publish `@notpunks/snft-agent-sdk`.
 3. Publish `@notpunks/snft-marketplace-sdk`.
 

@@ -37,6 +37,7 @@ export type CreateAgentInstallInput = PrepareAgentInstallInput & {
   wallet: string;
   proof: SnftUnlockProof;
   metadata_uri?: string;
+  plan?: SnftAgentInstallPlan;
 };
 
 export type VerifyAgentUnlockInput = {
@@ -79,7 +80,7 @@ export function createSignedAgentInstallIntent(input: CreateAgentInstallInput): 
 }
 
 export function createAgentUnlockRequest(input: CreateAgentInstallInput): SnftUnlockRequest {
-  const plan = prepareAgentInstall(input).plan;
+  const plan = input.plan ?? prepareAgentInstall(input).plan;
   if (!plan.ok || !plan.adapter) {
     throw new Error(plan.issues[0]?.message ?? 'sNFT is not installable');
   }

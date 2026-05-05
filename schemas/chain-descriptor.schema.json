@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://snft.notpunks.com/schema/chain-descriptor.schema.json",
+  "title": "sNFT Chain Descriptor",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "namespace",
+    "status",
+    "nft_standards",
+    "metadata_standards",
+    "address_format",
+    "metadata_discovery",
+    "ownership",
+    "proof",
+    "unlock_request"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "enum": ["ton", "evm", "solana", "bitcoin", "other"]
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "namespace": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["reference", "draft", "experimental", "deprecated"]
+    },
+    "nft_standards": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "metadata_standards": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "address_format": { "type": "string", "minLength": 1 },
+    "metadata_discovery": {
+      "type": "object",
+      "required": ["primary", "snft_location"],
+      "properties": {
+        "primary": { "type": "string", "minLength": 1 },
+        "snft_location": { "const": "metadata.snft" }
+      },
+      "additionalProperties": true
+    },
+    "ownership": {
+      "type": "object",
+      "required": ["method", "subject", "required_fields"],
+      "properties": {
+        "method": { "type": "string", "minLength": 1 },
+        "subject": { "type": "string", "minLength": 1 },
+        "required_fields": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "optional_fields": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "proof": {
+      "type": "object",
+      "required": ["method", "challenge_format", "signature_payload", "verification"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["ton_proof", "eip712", "solana_sign_message", "bitcoin_sign_message", "none", "custom"]
+        },
+        "challenge_format": { "type": "string", "minLength": 1 },
+        "signature_payload": { "type": "string", "minLength": 1 },
+        "verification": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "unlock_request": {
+      "type": "object",
+      "required": ["wallet_field", "nft_fields", "proof_field"],
+      "properties": {
+        "wallet_field": { "type": "string", "minLength": 1 },
+        "nft_fields": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "proof_field": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

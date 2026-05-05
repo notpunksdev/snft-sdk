@@ -1,0 +1,31 @@
+{
+  "$schema": "https://snft.notpunks.com/schema/chain-descriptor.schema.json",
+  "id": "ton",
+  "name": "TON",
+  "namespace": "ton",
+  "status": "reference",
+  "nft_standards": ["TEP-62"],
+  "metadata_standards": ["TEP-64"],
+  "address_format": "user-friendly or raw TON address",
+  "metadata_discovery": {
+    "primary": "Read TEP-64 item content URI from the TEP-62 NFT item contract.",
+    "snft_location": "metadata.snft"
+  },
+  "ownership": {
+    "method": "nft_owner",
+    "subject": "wallet owns the NFT item address or an item in the configured collection",
+    "required_fields": ["item_address"],
+    "optional_fields": ["collection_address"]
+  },
+  "proof": {
+    "method": "ton_proof",
+    "challenge_format": "snft-unlock:<skill_id>:<encrypted_sha256>",
+    "signature_payload": "TON Connect ton_proof payload",
+    "verification": "Verify TON Connect proof domain, timestamp, payload, wallet address, and public key."
+  },
+  "unlock_request": {
+    "wallet_field": "wallet",
+    "nft_fields": ["item_address", "collection_address"],
+    "proof_field": "ton_proof"
+  }
+}

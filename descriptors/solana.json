@@ -1,0 +1,31 @@
+{
+  "$schema": "https://snft.notpunks.com/schema/chain-descriptor.schema.json",
+  "id": "solana",
+  "name": "Solana",
+  "namespace": "solana",
+  "status": "reference",
+  "nft_standards": ["Metaplex NFT", "Compressed NFT"],
+  "metadata_standards": ["Metaplex JSON"],
+  "address_format": "base58 Solana public key",
+  "metadata_discovery": {
+    "primary": "Read Metaplex metadata account or compressed NFT metadata and fetch JSON metadata URI.",
+    "snft_location": "metadata.snft"
+  },
+  "ownership": {
+    "method": "token_account_owner",
+    "subject": "wallet owns the mint token account or presents a valid compressed NFT proof",
+    "required_fields": ["mint"],
+    "optional_fields": ["asset_id", "compression_proof"]
+  },
+  "proof": {
+    "method": "solana_sign_message",
+    "challenge_format": "snft-unlock:<skill_id>:<encrypted_sha256>",
+    "signature_payload": "UTF-8 message containing domain, skill_id, mint, wallet, nonce, and challenge.",
+    "verification": "Verify ed25519 signature against the wallet public key and expected challenge."
+  },
+  "unlock_request": {
+    "wallet_field": "wallet",
+    "nft_fields": ["mint", "asset_id"],
+    "proof_field": "signature"
+  }
+}

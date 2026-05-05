@@ -1,0 +1,31 @@
+{
+  "$schema": "https://snft.notpunks.com/schema/chain-descriptor.schema.json",
+  "id": "evm",
+  "name": "EVM",
+  "namespace": "eip155",
+  "status": "reference",
+  "nft_standards": ["ERC-721", "ERC-1155"],
+  "metadata_standards": ["ERC-721 Metadata JSON", "ERC-1155 Metadata JSON"],
+  "address_format": "0x-prefixed EVM address",
+  "metadata_discovery": {
+    "primary": "Read tokenURI or uri from the NFT contract and fetch the referenced JSON metadata.",
+    "snft_location": "metadata.snft"
+  },
+  "ownership": {
+    "method": "balance_or_owner_of",
+    "subject": "wallet owns token_id in contract on chain_id",
+    "required_fields": ["chain_id", "contract", "token_id"],
+    "optional_fields": ["standard"]
+  },
+  "proof": {
+    "method": "eip712",
+    "challenge_format": "snft-unlock:<skill_id>:<encrypted_sha256>",
+    "signature_payload": "EIP-712 typed data with skill_id, token contract, token_id, chain_id, wallet, nonce, and challenge.",
+    "verification": "Recover signer from EIP-712 signature and compare to normalized wallet address."
+  },
+  "unlock_request": {
+    "wallet_field": "wallet",
+    "nft_fields": ["chain_id", "contract", "token_id"],
+    "proof_field": "eip712_signature"
+  }
+}
