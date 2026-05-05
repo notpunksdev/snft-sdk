@@ -1,0 +1,19 @@
+{
+  "name": "snft-sdk-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public agent and marketplace SDKs for sNFT Protocol.",
+  "type": "module",
+  "workspaces": [
+    "packages/agent-sdk",
+    "packages/marketplace-sdk"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run build && node tests/typescript/agent-marketplace-sdk.test.mjs",
+    "pack:dry-run": "cd packages/agent-sdk && npm pack --dry-run && cd ../marketplace-sdk && npm pack --dry-run"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  sdk:
+    name: SDK checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Check core protocol package availability
+        id: core
+        shell: bash
+        run: |
+          if npm view @notpunks/snft-protocol@0.1.0 version >/dev/null 2>&1; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::@notpunks/snft-protocol@0.1.0 is not published yet; skipping SDK install/build checks."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install
+        if: steps.core.outputs.available == 'true'
+        run: npm install --audit=false --fund=false
+
+      - name: Build
+        if: steps.core.outputs.available == 'true'
+        run: npm run build
+
+      - name: Test
+        if: steps.core.outputs.available == 'true'
+        run: npm test
+
+      - name: Package smoke test
+        if: steps.core.outputs.available == 'true'
+        run: npm run pack:dry-run

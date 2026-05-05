@@ -1,0 +1,51 @@
+{
+  "name": "@notpunks/snft-agent-sdk",
+  "version": "0.1.0",
+  "description": "Agent-focused SDK helpers for installing sNFT skill cartridges.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node ../../tests/typescript/agent-marketplace-sdk.test.mjs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "snft",
+    "skill-nft",
+    "ai-agent",
+    "agent-sdk",
+    "nft"
+  ],
+  "homepage": "https://snft.notpunks.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/notpunksdev/snft-sdk.git",
+    "directory": "packages/agent-sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/notpunksdev/snft-sdk/issues"
+  },
+  "license": "MIT",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@notpunks/snft-protocol": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
