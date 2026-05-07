@@ -41,7 +41,7 @@ npm publish --workspace @notpunks/snft-marketplace-sdk --access public
 ## Tag
 
 ```bash
-git tag -a v0.1.0 -m "sNFT SDK v0.1.0 developer preview"
+git tag -a v0.1.1 -m "sNFT SDK v0.1.1"
 git push origin main
-git push origin v0.1.0
+git push origin v0.1.1
 ```

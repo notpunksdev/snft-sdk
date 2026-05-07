@@ -57,6 +57,27 @@ const metadata = await loadMetadata();
 }
 
 {
+  const registryOnlyMetadata = structuredClone(metadata);
+  registryOnlyMetadata.snft.unlock = {
+    ownership: 'skill_nft',
+    registry: 'https://skilzzz.com/api/snft/unlock-networks/notpunks-mainnet-1',
+  };
+  const prepared = prepareAgentInstall({
+    metadata: registryOnlyMetadata,
+    wallet,
+    registry: registry(),
+    preferred_chains: ['evm'],
+    policy: {
+      allowed_permissions: ['agent_skill', 'network'],
+      require_registry: true,
+      trusted_registries: ['https://skilzzz.com'],
+      minimum_trust_level: 'verified',
+    },
+  });
+  assert.equal(prepared.ok, true, JSON.stringify(prepared.issues));
+}
+
+{
   const proof = { method: 'eip712', wallet, signature: 'signed' };
   const intent = createSignedAgentInstallIntent({
     metadata,

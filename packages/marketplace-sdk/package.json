@@ -1,6 +1,6 @@
 {
   "name": "@notpunks/snft-marketplace-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Marketplace-focused SDK helpers for listing and signing sNFT skill actions.",
   "type": "module",
   "main": "dist/index.js",
@@ -43,7 +43,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@notpunks/snft-protocol": "^0.1.0"
+    "@notpunks/snft-protocol": "^0.1.1"
   },
   "devDependencies": {
     "typescript": "^5.0.0"

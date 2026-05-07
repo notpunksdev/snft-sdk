@@ -501,8 +501,10 @@ export function validateSnftDescriptor(descriptor: SnftDescriptor): SnftValidati
   if (!runtime.entrypoint) {
     issues.push({ code: 'entrypoint_missing', message: 'snft.runtime.entrypoint is required', path: 'snft.runtime.entrypoint' });
   }
-  if (mode.startsWith('encrypted') && !descriptor.unlock?.endpoint) {
-    issues.push({ code: 'unlock_endpoint_missing', message: 'Encrypted content requires snft.unlock.endpoint', path: 'snft.unlock.endpoint' });
+  const unlock = descriptor.unlock ?? {};
+  const hasUnlockRoute = Boolean(unlock.endpoint || unlock.registry || unlock.nodes);
+  if (mode.startsWith('encrypted') && !hasUnlockRoute) {
+    issues.push({ code: 'unlock_route_missing', message: 'Encrypted content requires snft.unlock.endpoint, snft.unlock.registry, or snft.unlock.nodes', path: 'snft.unlock' });
   }
   if (mode === 'encrypted_external' && !content.uris?.length) {
     issues.push({ code: 'content_uris_missing', message: 'encrypted_external content requires snft.content.uris', path: 'snft.content.uris' });

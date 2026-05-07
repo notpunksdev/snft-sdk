@@ -248,6 +248,27 @@ The request contains:
 
 Send this to the unlock/verifier service after local preflight checks.
 
+### `createRuntimeAttestationHeaders(input)`
+
+Builds the protected unlock headers expected by official compatible-runtime
+backends.
+
+```ts
+const headers = await createRuntimeAttestationHeaders({
+  skillId: 'deploy-bot',
+  encryptedSha256: 'sha256:...',
+  agentVersion: '0.11.4',
+  buildHash: 'sha256:...',
+  attestationSecret,
+});
+```
+
+The HMAC payload is:
+
+```text
+snft-agent-unlock:<skillId>:<encryptedSha256>:<agentVersion>:<buildHash>:<timestamp>
+```
+
 ### `verifyAgentUnlock(input)`
 
 Validates and verifies an unlock request using a host-provided verifier.
@@ -289,6 +310,7 @@ The SDK defines the flow; your app still owns real chain and signature checks.
 | `createAgentInstallIntent` | Core install intent builder. |
 | `createAgentInstallPlan` | Core install plan builder. |
 | `createChainUnlockRequest` | Core unlock request builder using runtime adapter. |
+| `createRuntimeAttestationHeaders` | Protected unlock runtime attestation headers. |
 | `validateUnlockRequest` | Core unlock request validator. |
 | `verifyUnlockRequest` | Core verifier orchestration. |
 

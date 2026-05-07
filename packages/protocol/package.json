@@ -1,6 +1,6 @@
 {
   "name": "@notpunks/snft-protocol",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Core TypeScript helpers for sNFT Protocol metadata, adapters, unlock requests, and marketplace intents.",
   "type": "module",
   "main": "dist/index.js",
