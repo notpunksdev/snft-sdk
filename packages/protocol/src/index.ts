@@ -35,10 +35,11 @@ export type SnftChainAdapter = {
     chain_id?: number | string;
     contract?: string;
     token_id?: number | string;
-    mint?: string;
-    item_address?: string;
-    collection_address?: string;
-    domain?: string;
+        mint?: string;
+        collection?: string;
+        item_address?: string;
+        collection_address?: string;
+        domain?: string;
     [key: string]: unknown;
   };
   [key: string]: unknown;
@@ -97,8 +98,15 @@ export type SnftDescriptor = {
     [key: string]: unknown;
   };
   unlock?: {
-    ownership?: 'skill_nft' | 'holder' | 'public';
+    ownership?: 'skill_nft' | 'nft_owner' | 'holder' | 'public';
     endpoint?: string;
+    registry?: string;
+    nodes?: Array<Record<string, unknown>>;
+    network?: string;
+    network_id?: string;
+    scheme?: string;
+    threshold?: number;
+    challenge?: string;
     [key: string]: unknown;
   };
   chains: SnftChainAdapter[];

@@ -59,7 +59,12 @@ const metadata = await loadMetadata();
 {
   const registryOnlyMetadata = structuredClone(metadata);
   registryOnlyMetadata.snft.unlock = {
+    type: 'notpunks_unlock_network',
     ownership: 'skill_nft',
+    network: 'notpunks',
+    network_id: 'notpunks-mainnet-1',
+    scheme: 'direct_key_v1',
+    threshold: 1,
     registry: 'https://skilzzz.com/api/snft/unlock-networks/notpunks-mainnet-1',
   };
   const prepared = prepareAgentInstall({
