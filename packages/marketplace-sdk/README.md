@@ -1,7 +1,8 @@
 # @notpunks/snft-marketplace-sdk
 
 Marketplace-focused helpers for listing sNFT skill cartridges and creating
-signable marketplace actions.
+signable marketplace actions. Listings can expose public metadata and hashes
+while paid skill source remains in a secret encrypted cartridge.
 
 This package wraps the lower-level `@notpunks/snft-protocol` primitives into the
 flow a marketplace usually needs:
@@ -12,7 +13,8 @@ flow a marketplace usually needs:
 4. create signable publish, unpublish, purchase, claim, or install intents.
 
 It does not ship payments, backend persistence, ranking, moderation, bridge
-orchestration, official registry services, or revenue sharing.
+orchestration, decrypt-key delivery, official registry services, or revenue
+sharing.
 
 ```bash
 npm install @notpunks/snft-marketplace-sdk
@@ -49,4 +51,3 @@ const intent = createMarketplaceActionIntent({
   nonce: crypto.randomUUID(),
 });
 ```
-

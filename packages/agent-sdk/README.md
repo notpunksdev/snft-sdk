@@ -1,6 +1,8 @@
 # @notpunks/snft-agent-sdk
 
-Agent-focused helpers for installing sNFT skill cartridges.
+Agent-focused helpers for installing sNFT skill cartridges, including protected
+paid cartridges where private skill source stays inside a secret encrypted
+payload until wallet-gated runtime unlock.
 
 This package wraps the lower-level `@notpunks/snft-protocol` primitives into the
 flow an AI agent usually needs:
@@ -14,7 +16,7 @@ flow an AI agent usually needs:
    install pipeline.
 
 It does not ship production sandboxing, scanner logic, chain RPC clients, wallet
-SDKs, or a private decrypt-key service.
+SDKs, absolute local DRM, or a private decrypt-key service.
 
 ```bash
 npm install @notpunks/snft-agent-sdk
@@ -48,8 +50,8 @@ const proof = await walletClient.sign(prepared.plan.wallet_proof_request);
 const intent = createSignedAgentInstallIntent({ metadata, wallet, proof, registry });
 ```
 
-For protected cartridges, attach runtime attestation headers when calling the
-unlock service:
+For protected private cartridges, attach runtime attestation headers when
+calling the unlock service:
 
 ```ts
 const headers = await createRuntimeAttestationHeaders({
@@ -66,3 +68,7 @@ The HMAC payload matches the reference backend:
 ```text
 snft-agent-unlock:<skillId>:<encryptedSha256>:<agentVersion>:<buildHash>:<timestamp>
 ```
+
+Compatible agents should keep protected paid source out of public export paths:
+install a stub or mount the cartridge through the runtime, verify hashes, and
+avoid writing raw `SKILL.md` as a normal plaintext install.

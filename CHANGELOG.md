@@ -10,6 +10,7 @@ helpers may still change as the protocol reaches a stable release.
 - Added protected runtime attestation helpers for compatible agents.
 - Added SDK support for registry-first encrypted unlock metadata.
 - Added HMAC compatibility tests for NOTPUNKS protected unlock headers.
+- Clarified private-source and secret-cartridge integration boundaries in docs.
 
 ## v0.1.0 - 2026-05-05
 

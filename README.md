@@ -3,7 +3,7 @@
 ![sNFT SDK](docs/assets/snft-sdk-card.svg)
 
 Public agent and marketplace SDKs for sNFT Protocol, the Skill NFT standard for
-AI agents.
+AI agents with private skill source and secret encrypted cartridges.
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐
@@ -42,6 +42,22 @@ descriptors, contracts, CLI, MCP server, or low-level protocol primitives:
 | `@notpunks/snft-marketplace-sdk` | Marketplace developers | Listing normalization, publish checks, marketplace action intents. |
 
 The agent and marketplace packages depend on the core protocol package.
+
+## Private Cartridge Model
+
+sNFT separates public NFT metadata from private skill source:
+
+- public metadata describes identity, license policy, chain adapters, hashes,
+  and cartridge locations;
+- the paid skill source can stay inside a secret encrypted cartridge;
+- wallet ownership unlock produces a normalized request for issuer or registry
+  verification;
+- compatible runtimes should avoid plaintext source export for protected paid
+  cartridges.
+
+The SDK provides validation, intent, unlock-request, and attestation helpers.
+It does not provide an absolute DRM layer, decrypt-key service, wallet UI,
+scanner, or sandbox. Those remain product/runtime responsibilities.
 
 ## Install
 
@@ -251,7 +267,8 @@ Send this to the unlock/verifier service after local preflight checks.
 ### `createRuntimeAttestationHeaders(input)`
 
 Builds the protected unlock headers expected by official compatible-runtime
-backends.
+backends. These headers let an unlock service restrict private cartridges to
+allowed agent/runtime builds.
 
 ```ts
 const headers = await createRuntimeAttestationHeaders({
