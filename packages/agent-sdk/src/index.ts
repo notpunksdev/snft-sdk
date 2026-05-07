@@ -2,6 +2,7 @@ import {
   createAgentInstallIntent,
   createAgentInstallPlan,
   createChainUnlockRequest,
+  createRuntimeAttestationHeaders as createProtocolRuntimeAttestationHeaders,
   selectChainAdapter,
   validateUnlockRequest,
   verifyUnlockRequest,
@@ -11,6 +12,7 @@ import {
   type SnftChain,
   type SnftMetadata,
   type SnftRegistryAttestation,
+  type SnftRuntimeAttestationHeaders,
   type SnftUnlockProof,
   type SnftUnlockRequest,
   type SnftValidationIssue,
@@ -46,6 +48,15 @@ export type VerifyAgentUnlockInput = {
   proof: SnftUnlockProof;
   provider: SnftVerifierProvider;
   preferred_chains?: SnftChain[];
+};
+
+export type CreateRuntimeAttestationHeadersInput = {
+  skillId: string;
+  encryptedSha256: string;
+  agentVersion: string;
+  buildHash: string;
+  attestationSecret: string;
+  timestamp?: number | string;
 };
 
 export function prepareAgentInstall(input: PrepareAgentInstallInput): AgentInstallPreparation {
@@ -117,6 +128,17 @@ export async function verifyAgentUnlock(input: VerifyAgentUnlockInput): Promise<
     descriptor,
     adapter,
     provider: input.provider,
+  });
+}
+
+export function createRuntimeAttestationHeaders(input: CreateRuntimeAttestationHeadersInput): Promise<SnftRuntimeAttestationHeaders> {
+  return createProtocolRuntimeAttestationHeaders({
+    skill_id: input.skillId,
+    encrypted_sha256: input.encryptedSha256,
+    agent_version: input.agentVersion,
+    build_hash: input.buildHash,
+    attestation_secret: input.attestationSecret,
+    timestamp: input.timestamp,
   });
 }
 

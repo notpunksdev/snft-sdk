@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 import {
   createAgentUnlockRequest,
+  createRuntimeAttestationHeaders,
   createSignedAgentInstallIntent,
   prepareAgentInstall,
   verifyAgentUnlock,
@@ -92,6 +94,23 @@ const metadata = await loadMetadata();
     },
   });
   assert.equal(verified.ok, true, JSON.stringify(verified.errors));
+}
+
+{
+  const headers = await createRuntimeAttestationHeaders({
+    skillId: 'deploy-bot',
+    encryptedSha256: 'sha256:encrypted',
+    agentVersion: '0.11.4',
+    buildHash: 'sha256:runtime',
+    attestationSecret: 'secret',
+    timestamp: 1234567890,
+  });
+  const expectedPayload = 'snft-agent-unlock:deploy-bot:sha256:encrypted:0.11.4:sha256:runtime:1234567890';
+  const expectedSignature = createHmac('sha256', 'secret').update(expectedPayload).digest('hex');
+  assert.equal(headers['X-NOTPUNKS-Agent-Version'], '0.11.4');
+  assert.equal(headers['X-NOTPUNKS-Agent-Build-Hash'], 'sha256:runtime');
+  assert.equal(headers['X-NOTPUNKS-Agent-Timestamp'], '1234567890');
+  assert.equal(headers['X-NOTPUNKS-Agent-Attestation'], `sha256=${expectedSignature}`);
 }
 
 {

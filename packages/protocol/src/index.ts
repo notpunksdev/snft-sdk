@@ -135,6 +135,22 @@ export type SnftUnlockRequest = {
   proof: SnftUnlockProof;
 };
 
+export type SnftRuntimeAttestationInput = {
+  skill_id: string;
+  encrypted_sha256: string;
+  agent_version: string;
+  build_hash: string;
+  attestation_secret: string;
+  timestamp?: number | string;
+};
+
+export type SnftRuntimeAttestationHeaders = {
+  'X-NOTPUNKS-Agent-Version': string;
+  'X-NOTPUNKS-Agent-Build-Hash': string;
+  'X-NOTPUNKS-Agent-Timestamp': string;
+  'X-NOTPUNKS-Agent-Attestation': string;
+};
+
 export type SnftValidationIssue = {
   code: string;
   message: string;
@@ -410,6 +426,50 @@ export function supportedChains(): SnftChain[] {
 export function buildUnlockChallenge(descriptor: SnftDescriptor): string {
   const encryptedHash = descriptor.content?.encrypted_sha256 ?? descriptor.content?.plaintext_sha256 ?? 'unknown';
   return `snft-unlock:${descriptor.skill_id}:${encryptedHash}`;
+}
+
+export function buildRuntimeAttestationPayload(input: Omit<SnftRuntimeAttestationInput, 'attestation_secret'> & { timestamp: number | string }): string {
+  return [
+    'snft-agent-unlock',
+    input.skill_id,
+    input.encrypted_sha256,
+    input.agent_version,
+    input.build_hash,
+    String(input.timestamp),
+  ].join(':');
+}
+
+function bytesToHex(bytes: ArrayBuffer): string {
+  return Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function hmacSha256Hex(secret: string, payload: string): Promise<string> {
+  const cryptoApi = globalThis.crypto?.subtle;
+  if (!cryptoApi) {
+    throw new Error('Web Crypto API is required to create sNFT runtime attestation headers');
+  }
+  const encoder = new TextEncoder();
+  const key = await cryptoApi.importKey(
+    'raw',
+    encoder.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const signature = await cryptoApi.sign('HMAC', key, encoder.encode(payload));
+  return bytesToHex(signature);
+}
+
+export async function createRuntimeAttestationHeaders(input: SnftRuntimeAttestationInput): Promise<SnftRuntimeAttestationHeaders> {
+  const timestamp = String(input.timestamp ?? Math.floor(Date.now() / 1000));
+  const payload = buildRuntimeAttestationPayload({ ...input, timestamp });
+  const signature = await hmacSha256Hex(input.attestation_secret, payload);
+  return {
+    'X-NOTPUNKS-Agent-Version': input.agent_version,
+    'X-NOTPUNKS-Agent-Build-Hash': input.build_hash,
+    'X-NOTPUNKS-Agent-Timestamp': timestamp,
+    'X-NOTPUNKS-Agent-Attestation': `sha256=${signature}`,
+  };
 }
 
 export function selectChainAdapter(

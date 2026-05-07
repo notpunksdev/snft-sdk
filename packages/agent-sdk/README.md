@@ -22,6 +22,7 @@ npm install @notpunks/snft-agent-sdk
 
 ```ts
 import {
+  createRuntimeAttestationHeaders,
   createSignedAgentInstallIntent,
   prepareAgentInstall,
 } from '@notpunks/snft-agent-sdk';
@@ -47,3 +48,21 @@ const proof = await walletClient.sign(prepared.plan.wallet_proof_request);
 const intent = createSignedAgentInstallIntent({ metadata, wallet, proof, registry });
 ```
 
+For protected cartridges, attach runtime attestation headers when calling the
+unlock service:
+
+```ts
+const headers = await createRuntimeAttestationHeaders({
+  skillId: 'deploy-bot',
+  encryptedSha256: 'sha256:...',
+  agentVersion: '0.11.4',
+  buildHash: 'sha256:...',
+  attestationSecret: process.env.NOTPUNKS_AGENT_ATTESTATION_SECRET!,
+});
+```
+
+The HMAC payload matches the reference backend:
+
+```text
+snft-agent-unlock:<skillId>:<encryptedSha256>:<agentVersion>:<buildHash>:<timestamp>
+```
